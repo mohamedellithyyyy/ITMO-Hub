@@ -1,4 +1,5 @@
 import java.util.regex.Pattern;
+import java.util.Set;
 
 public final class Validation {
 
@@ -6,6 +7,8 @@ public final class Validation {
 
     /** Допустимые R из index.html: data-r="1|2|3|4". */
     private static final double[] R_ALLOWED = {1, 2, 3, 4};
+    private static final Set<String> X_ALLOWED =
+        Set.of("-4", "-3", "-2", "-1", "0", "1", "2", "3", "4");
 
     private static final Pattern NUMBER = Pattern.compile("-?\\d+(\\.\\d+)?");
 
@@ -23,7 +26,10 @@ public final class Validation {
     }
 
     public static Parsed validateForm(String xRaw, String yRaw, String rRaw) {
-        double x = parseNumber(xRaw, "X", -4, 4);
+        if (xRaw == null || !X_ALLOWED.contains(xRaw)) {
+            throw new ValidationException("Некорректное значение X.");
+        }
+        double x = Double.parseDouble(xRaw);
         double y = parseNumber(yRaw, "Y", -3, 3);
         double r = parseR(rRaw);
         return new Parsed(x, y, r, xRaw, yRaw, rRaw);
