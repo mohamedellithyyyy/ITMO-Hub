@@ -1,2 +1,17 @@
 server/build/
 server/*.jar
+
+# Compiled Java files
+server/classes*/
+server/out/
+
+# Backup files
+*.backup-*
+server/src.backup-*/
+
+# Archives
+*.zip
+
+# macOS
+.DS_Store
+server/build-precision/

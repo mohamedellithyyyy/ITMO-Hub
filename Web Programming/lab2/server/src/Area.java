@@ -1,4 +1,8 @@
+import java.math.BigDecimal;
+
 public interface Area {
-    /** @param x,y,r уже провалидированные значения */
-    boolean contains(double x, double y, double r);
+    /**
+     * Checks whether a validated point belongs to the area.
+     */
+    boolean contains(BigDecimal x, BigDecimal y, BigDecimal r);
 }

@@ -1,25 +1,39 @@
+import java.math.BigDecimal;
+
 public final class VariantArea implements Area {
 
+    private static final BigDecimal TWO = BigDecimal.valueOf(2);
+
     @Override
-    public boolean contains(double x, double y, double r) {
-        double h = r / 2.0;
+    public boolean contains(BigDecimal x, BigDecimal y, BigDecimal r) {
+        BigDecimal half = r.divide(TWO);
 
-        // I: quarter circle, radius R/2
-        if (x >= 0 && y >= 0) {
-            return x * x + y * y <= h * h;
+        // First quadrant: quarter circle, radius R/2
+        if (x.signum() >= 0 && y.signum() >= 0) {
+            BigDecimal distanceSquared =
+                x.multiply(x).add(y.multiply(y));
+
+            BigDecimal radiusSquared = half.multiply(half);
+
+            return distanceSquared.compareTo(radiusSquared) <= 0;
         }
 
-        // IV: rectangle [0, R/2] × [-R, 0]
-        if (x >= 0 && y <= 0) {
-            return x <= h && y >= -r;
+        // Fourth quadrant: rectangle [0, R/2] × [-R, 0]
+        if (x.signum() >= 0 && y.signum() <= 0) {
+            return x.compareTo(half) <= 0
+                && y.compareTo(r.negate()) >= 0;
         }
 
-        // III: triangle (-R,0),(0,0),(0,-R/2); on/above y = -(x+R)/2
-        if (x <= 0 && y <= 0) {
-            return x >= -r && 2.0 * y >= -(x + r);
+        // Third quadrant: triangle
+        // x >= -R and 2y >= -(x + R)
+        if (x.signum() <= 0 && y.signum() <= 0) {
+            return x.compareTo(r.negate()) >= 0
+                && TWO.multiply(y).compareTo(
+                    x.add(r).negate()
+                ) >= 0;
         }
 
-        // II: outside
+        // Second quadrant: outside
         return false;
     }
 }

@@ -4,14 +4,14 @@
 
 <head>
 
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Лабораторная работа №2 | Вариант 22685</title>
+    <title>Лабораторная работа №2 | Вариант 361587</title>
 
-<link rel="stylesheet" href="./css/style.css">
- <script type="module" src="./js/app.js"></script>
+    <link rel="stylesheet" href="./css/style.css">
+    <script type="module" src="./js/app.js"></script>
 </head>
 
 <body>
@@ -21,100 +21,100 @@
     <tbody>
 
     <tr>
-    <td colspan="2">
-    <div id="header">
-    Лабораторная работа 1
-    <span class="meta">
-    Студент: Эллити Мохамед Эмад Ахмед Авад &nbsp;|&nbsp; Группа: P3231 &nbsp;|&nbsp; Вариант: 22685
+        <td colspan="2">
+            <div id="header">
+                Лабораторная работа 2
+                <span class="meta">
+    Студент: Эллити Мохамед Эмад Ахмед Авад &nbsp;|&nbsp; Группа: P3231 &nbsp;|&nbsp; Вариант: 361587
     </span>
-    </div>
-    </td>
+            </div>
+        </td>
     </tr>
     <tr>
 
-    <td style="width:55%">
-    <h2>Координатная плоскость</h2>
-    <div id="canvas-area">
-    <canvas id="plane" width="440" height="440"></canvas>
-    </div>
-    </td>
+        <td style="width:55%">
+            <h2>Координатная плоскость</h2>
+            <div id="canvas-area">
+                <canvas id="plane" width="440" height="440"></canvas>
+            </div>
+        </td>
 
-    <td style="width:45%">
-    <h2>Проверка точки</h2>
+        <td style="width:45%">
+            <h2>Проверка точки</h2>
 
-    <form id="point-form" novalidate>
+            <form id="point-form" novalidate>
 
-    <div id="control-panel">
+                <div id="control-panel">
 
-    <div class="form-row">
-    <label for="x-select">X</label>
-    <select id="x-select" name="x" required>
-    <option value="-4">-4</option>
-    <option value="-3">-3</option>
-    <option value="-2">-2</option>
-    <option value="-1">-1</option>
-    <option value="0" selected>0</option>
-    <option value="1">1</option>
-    <option value="2">2</option>
-    <option value="3">3</option>
-    <option value="4">4</option>
-    </select>
-    </div>
+                    <div class="form-row">
+                        <label for="x-select">X</label>
+                        <select id="x-select" name="x" required>
+                            <option value="-4">-4</option>
+                            <option value="-3">-3</option>
+                            <option value="-2">-2</option>
+                            <option value="-1">-1</option>
+                            <option value="0" selected>0</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                        </select>
+                    </div>
 
-    <div class="form-row">
-    <label for="y-input">Y (от -3 до 3)</label>
-    <input type="text" id="y-input" name="y" placeholder="от -3 до 3" autocomplete="off">
-    </div>
+                    <div class="form-row">
+                        <label for="y-input">Y (от -3 до 3)</label>
+                        <input type="text" id="y-input" name="y" placeholder="от -3 до 3" autocomplete="off">
+                    </div>
 
-    <div class="form-row">
-    <label>R</label>
-    <div id="r-buttons">
-    <button type="button" class="r-button" data-r="1">1</button>
-    <button type="button" class="r-button" data-r="2">2</button>
-    <button type="button" class="r-button" data-r="3">3</button>
-    <button type="button" class="r-button" data-r="4">4</button>
-    </div>
-    </div>
+                    <div class="form-row">
+                        <label>R</label>
+                        <div id="r-buttons">
+                            <button type="button" class="r-button" data-r="1">1</button>
+                            <button type="button" class="r-button" data-r="2">2</button>
+                            <button type="button" class="r-button" data-r="3">3</button>
+                            <button type="button" class="r-button" data-r="4">4</button>
+                        </div>
+                    </div>
 
-    </div>
+                </div>
 
-    <div id="error-box"></div>
+                <div id="error-box"></div>
 
-    <button type="submit">Проверить точку</button>
+                <button type="submit">Проверить точку</button>
 
-    </form>
+            </form>
 
-    </td>
+        </td>
 
     </tr>
 
     <tr>
 
-    <td colspan="2">
+        <td colspan="2">
 
-    <table id="results-table">
+            <table id="results-table">
 
-    <caption id="results-heading">Результаты проверок</caption>
+                <caption id="results-heading">Результаты проверок</caption>
 
-    <thead>
-    <tr>
-    <th>X</th>
-    <th>Y</th>
-    <th>R</th>
-    <th>Результат</th>
-    <th>Дата и время</th>
-    <th>Время работы, мс</th>
-    </tr>
-    </thead>
+                <thead>
+                <tr>
+                    <th>X</th>
+                    <th>Y</th>
+                    <th>R</th>
+                    <th>Результат</th>
+                    <th>Дата и время</th>
+                    <th>Время работы, мс</th>
+                </tr>
+                </thead>
 
-    <tbody id="results-body">
-    </tbody>
+                <tbody id="results-body">
+                </tbody>
 
-    </table>
+            </table>
 
-    <button id="clear-btn" type="button">Очистить историю</button>
+            <button id="clear-btn" type="button">Очистить историю</button>
 
-    </td>
+        </td>
 
     </tr>
 
